@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="-8e9LFOpn2LRztxJ2lWi9vVa7pJLNgENv4AT7V2f4Bs" />
+  <title>ويب ستوديو | مواقع تبهر العالم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #13131a;
+      --card: #1a1a26;
+      --border: #2a2a3d;
+      --accent: #7c3aed;
+      --accent2: #06b6d4;
+      --accent3: #f59e0b;
+      --text: #f0f0ff;
+      --muted: #8888aa;
+      --gradient: linear-gradient(135deg, #7c3aed, #06b6d4);
+      --glow: 0 0 40px rgba(124, 58, 237, 0.4);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(10,10,15,0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--gradient);
+      color: white !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 50px;
+      font-weight: 700;
+      transition: opacity 0.3s, transform 0.3s !important;
+    }
+    .nav-cta:hover { opacity: 0.85; transform: scale(1.04) !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+    }
+
+    .hero-orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.25; pointer-events: none; }
+    .orb1 { width: 600px; height: 600px; background: var(--accent); top: -100px; right: -150px; }
+    .orb2 { width: 400px; height: 400px; background: var(--accent2); bottom: -50px; left: -100px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(124,58,237,0.15);
+      border: 1px solid rgba(124,58,237,0.4);
+      color: #a78bfa;
+      padding: 0.4rem 1.1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .instagram-dot { width: 8px; height: 8px; background: var(--gradient); border-radius: 50%; animation: pulse 1.5s ease infinite; }
+
+    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0.5; } }
+
+    .hero h1 {
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.9s 0.2s ease both;
+    }
+    .hero h1 span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .hero p { font-size: 1.2rem; color: var(--muted); max-width: 560px; line-height: 1.8; margin-bottom: 2.5rem; animation: fadeUp 0.9s 0.4s ease both; }
+
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; animation: fadeUp 0.9s 0.6s ease both; }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: white;
+      padding: 0.85rem 2.2rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 0 30px rgba(124,58,237,0.5);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 50px rgba(124,58,237,0.7); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      padding: 0.85rem 2.2rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .btn-secondary:hover { border-color: var(--accent); background: rgba(124,58,237,0.08); }
+
+  /* ─── EXPERTISE ─── */
+.expertise {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  padding: 4rem 2rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 1;
+}
+
+.expertise-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem 2.5rem;
+  text-align: center;
+  flex: 1;
+  min-width: 200px;
+  max-width: 280px;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.expertise-item:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+.expertise-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.expertise-title {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 900;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.expertise-desc {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+    /* ─── SECTION ─── */
+    section { position: relative; z-index: 1; padding: 6rem 4rem; max-width: 1200px; margin: 0 auto; }
+    .section-tag { display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em; color: var(--accent2); text-transform: uppercase; margin-bottom: 1rem; }
+    .section-title { font-family: 'Tajawal', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; margin-bottom: 1rem; }
+    .section-title span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .section-sub { color: var(--muted); font-size: 1.05rem; line-height: 1.8; max-width: 550px; }
+
+    /* ─── PORTFOLIO ─── */
+    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+
+    .portfolio-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.4s, border-color 0.4s, box-shadow 0.4s;
+      cursor: pointer;
+      position: relative;
+    }
+    .portfolio-card:hover { transform: translateY(-8px); border-color: var(--accent); box-shadow: var(--glow); }
+
+    .card-preview { width: 100%; height: 200px; position: relative; overflow: hidden; }
+    .mock-1 { background: linear-gradient(135deg, #0f172a, #1e3a5f); }
+
+    /* Video styles */
+    .portfolio-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+    .portfolio-card:hover .portfolio-video { transform: scale(1.05); }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(124,58,237,0.6), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .portfolio-card:hover .card-overlay { opacity: 1; }
+    .card-overlay span { color: white; font-weight: 700; font-size: 0.9rem; background: var(--accent); padding: 0.5rem 1.5rem; border-radius: 50px; }
+
+    .card-body { padding: 1.2rem 1.4rem; }
+    .card-tag { font-size: 0.75rem; color: var(--accent2); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.4rem; }
+    .card-title { font-family: 'Tajawal', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .card-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .card-price { font-family: 'Tajawal', sans-serif; font-size: 1rem; font-weight: 700; color: var(--accent3); }
+    .card-badge { font-size: 0.72rem; background: rgba(6,182,212,0.15); color: var(--accent2); border: 1px solid rgba(6,182,212,0.3); padding: 0.2rem 0.7rem; border-radius: 50px; font-weight: 700; }
+
+    .floating-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: white;
+      font-size: 0.65rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 50px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      z-index: 2;
+    }
+
+    .rec-dot { width: 5px; height: 5px; background: #ef4444; border-radius: 50%; animation: pulse 1s infinite; }
+
+    /* ─── VIDEO MODAL ─── */
+    .video-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0,0,0,0.92);
+      backdrop-filter: blur(16px);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .video-modal.open { display: flex; animation: modalFadeIn 0.3s ease; }
+
+    @keyframes modalFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal-inner {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      animation: modalSlideUp 0.35s ease;
+    }
+
+    @keyframes modalSlideUp {
+      from { transform: translateY(40px) scale(0.96); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .modal-video {
+      width: 100%;
+      max-height: 80vh;
+      border-radius: 16px;
+      display: block;
+      box-shadow: 0 0 80px rgba(124,58,237,0.5), 0 40px 100px rgba(0,0,0,0.8);
+      border: 1px solid rgba(124,58,237,0.3);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: -50px;
+      left: 0;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .modal-close:hover { background: rgba(239,68,68,0.5); transform: rotate(90deg); }
+
+    .modal-title {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: white;
+      margin-top: 1rem;
+      text-align: center;
+    }
+    /* ─── OTHER WORKS SECTION ─── */
+#other-works {
+  position: relative;
+  z-index: 1;
+  padding: 6rem 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+    /* ─── HOW IT WORKS ─── */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .step { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; transition: border-color 0.3s, transform 0.3s; }
+    .step:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .step-num { font-family: 'Tajawal', sans-serif; font-size: 3rem; font-weight: 900; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; margin-bottom: 1rem; }
+    .step-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .step h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .step p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+    /* ─── FEATURES ─── */
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; margin-top: 3rem; }
+    .feature { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.8rem; display: flex; gap: 1.2rem; transition: border-color 0.3s, transform 0.3s; }
+    .feature:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .feature-icon { font-size: 2.2rem; flex-shrink: 0; }
+    .feature h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .feature p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+    /* ─── WEBSITE TYPES ─── */
+    .types-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .type-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s, border-color 0.4s, box-shadow 0.4s;
+    }
+
+    .type-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      filter: blur(50px);
+      opacity: 0.15;
+      transition: opacity 0.4s;
+    }
+
+    .type-card:hover { transform: translateY(-6px); box-shadow: var(--glow); }
+    .type-card:hover::before { opacity: 0.3; }
+
+    .type-card.color-purple::before { background: #7c3aed; }
+    .type-card.color-cyan::before   { background: #06b6d4; }
+    .type-card.color-amber::before  { background: #f59e0b; }
+    .type-card.color-green::before  { background: #22c55e; }
+    .type-card.color-pink::before   { background: #ec4899; }
+    .type-card.color-orange::before { background: #f97316; }
+
+    .type-card.color-purple:hover { border-color: #7c3aed; }
+    .type-card.color-cyan:hover   { border-color: #06b6d4; }
+    .type-card.color-amber:hover  { border-color: #f59e0b; }
+    .type-card.color-green:hover  { border-color: #22c55e; }
+    .type-card.color-pink:hover   { border-color: #ec4899; }
+    .type-card.color-orange:hover { border-color: #f97316; }
+
+    .type-icon-wrap {
+      width: 60px; height: 60px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .type-card.color-purple .type-icon-wrap { background: rgba(124,58,237,0.15); }
+    .type-card.color-cyan .type-icon-wrap   { background: rgba(6,182,212,0.15); }
+    .type-card.color-amber .type-icon-wrap  { background: rgba(245,158,11,0.15); }
+    .type-card.color-green .type-icon-wrap  { background: rgba(34,197,94,0.15); }
+    .type-card.color-pink .type-icon-wrap   { background: rgba(236,72,153,0.15); }
+    .type-card.color-orange .type-icon-wrap { background: rgba(249,115,22,0.15); }
+
+    .type-title { font-family: 'Tajawal', sans-serif; font-size: 1.2rem; font-weight: 900; margin-bottom: 0.6rem; }
+    .type-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.2rem; }
+
+    .type-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    .type-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: 50px;
+      border: 1px solid;
+    }
+
+    .type-card.color-purple .type-tag { color: #a78bfa; border-color: rgba(124,58,237,0.35); background: rgba(124,58,237,0.1); }
+    .type-card.color-cyan .type-tag   { color: #67e8f9; border-color: rgba(6,182,212,0.35); background: rgba(6,182,212,0.1); }
+    .type-card.color-amber .type-tag  { color: #fcd34d; border-color: rgba(245,158,11,0.35); background: rgba(245,158,11,0.1); }
+    .type-card.color-green .type-tag  { color: #86efac; border-color: rgba(34,197,94,0.35); background: rgba(34,197,94,0.1); }
+    .type-card.color-pink .type-tag   { color: #f9a8d4; border-color: rgba(236,72,153,0.35); background: rgba(236,72,153,0.1); }
+    .type-card.color-orange .type-tag { color: #fdba74; border-color: rgba(249,115,22,0.35); background: rgba(249,115,22,0.1); }
+
+    .type-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1.4rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: gap 0.3s;
+    }
+
+    .type-card.color-purple .type-cta { color: #a78bfa; }
+    .type-card.color-cyan .type-cta   { color: #67e8f9; }
+    .type-card.color-amber .type-cta  { color: #fcd34d; }
+    .type-card.color-green .type-cta  { color: #86efac; }
+    .type-card.color-pink .type-cta   { color: #f9a8d4; }
+    .type-card.color-orange .type-cta { color: #fdba74; }
+    .type-cta:hover { gap: 0.7rem; }
+
+    /* ─── INSTAGRAM SECTION ─── */
+    .ig-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .ig-inner { max-width: 1200px; margin: 0 auto; padding: 6rem 4rem; display: flex; align-items: center; gap: 5rem; flex-wrap: wrap; }
+    .ig-text { flex: 1; min-width: 280px; }
+    .ig-phone { flex: 0 0 280px; }
+
+    .phone-frame { width: 240px; height: 480px; background: var(--card); border-radius: 36px; border: 2px solid var(--border); overflow: hidden; position: relative; margin: 0 auto; box-shadow: 0 30px 80px rgba(0,0,0,0.5), var(--glow); }
+    .phone-notch { height: 28px; background: var(--bg); display: flex; align-items: center; justify-content: center; }
+    .notch-pill { width: 70px; height: 16px; background: #1a1a26; border-radius: 10px; border-bottom: 1px solid var(--border); }
+    .phone-content { height: calc(100% - 28px); overflow: hidden; }
+    .ig-header { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    .ig-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--gradient); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; }
+    .ig-username { font-size: 0.72rem; font-weight: 700; }
+    .ig-verified { color: var(--accent2); font-size: 0.65rem; }
+    .ig-post { width: 100%; height: 160px; background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+    .ig-post-title { font-size: 0.75rem; font-weight: 900; text-align: center; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .play-btn { width: 32px; height: 32px; background: rgba(255,255,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+    .ig-actions { display: flex; gap: 10px; padding: 8px 12px; font-size: 1rem; }
+    .ig-caption { padding: 0 12px 8px; font-size: 0.65rem; color: var(--muted); line-height: 1.5; }
+    .ig-caption strong { color: var(--text); }
+    .ig-reel { width: 100%; height: 120px; background: linear-gradient(135deg, #0f2e1f, #1a5c3a); display: flex; align-items: center; justify-content: center; font-size: 0.6rem; color: rgba(255,255,255,0.6); gap: 4px; flex-direction: column; border-top: 1px solid var(--border); }
+    .ig-link { display: inline-flex; align-items: center; gap: 0.7rem; background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); color: white; padding: 0.9rem 2rem; border-radius: 50px; font-size: 1rem; font-weight: 700; text-decoration: none; margin-top: 2rem; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 0 30px rgba(131,58,180,0.5); }
+    .ig-link:hover { transform: translateY(-3px); box-shadow: 0 0 50px rgba(131,58,180,0.7); }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .testimonial { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.8rem; transition: border-color 0.3s; }
+    .testimonial:hover { border-color: var(--accent); }
+    .stars { color: var(--accent3); font-size: 0.9rem; margin-bottom: 1rem; }
+    .testimonial p { font-size: 0.92rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.2rem; }
+    .t-author { display: flex; align-items: center; gap: 0.8rem; }
+    .t-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .t-name { font-weight: 700; font-size: 0.9rem; }
+    .t-role { font-size: 0.78rem; color: var(--muted); }
+
+    /* ─── FINAL CTA ─── */
+    .final-cta { text-align: center; padding: 8rem 2rem; position: relative; overflow: hidden; }
+    .cta-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(124,58,237,0.15) 0%, transparent 70%); }
+    .final-cta h2 { font-family: 'Tajawal', sans-serif; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 900; margin-bottom: 1.2rem; position: relative; }
+    .final-cta p { color: var(--muted); font-size: 1.1rem; margin-bottom: 2.5rem; position: relative; }
+    .final-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; }
+
+    /* ─── FOOTER ─── */
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 3rem 4rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-logo { font-family: 'Tajawal', sans-serif; font-weight: 900; font-size: 1.3rem; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .footer-links { display: flex; gap: 2rem; list-style: none; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-ig { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--muted); text-decoration: none; font-size: 0.88rem; transition: color 0.3s; }
+    .footer-ig:hover { color: var(--text); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  section { padding: 4rem 1.5rem; }
+  .ig-inner { padding: 4rem 1.5rem; gap: 3rem; }
+  footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+
+  /* إصلاح قطع النص */
+  .hero { padding: 6rem 1.5rem 3rem; overflow: hidden; }
+  .hero h1 { font-size: 2rem; word-break: break-word; }
+  .hero p { font-size: 0.95rem; padding: 0 0.5rem; }
+  .hero-badge { font-size: 0.78rem; max-width: 90%; text-align: center; }
+  .hero-btns { flex-direction: column; align-items: stretch; padding: 0 1rem; }
+  .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+
+  body { overflow-x: hidden; }
+  * { max-width: 100%; }
+}
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ─── RESPONSIVE MOBILE ─── */
+    @media (max-width: 768px) {
+    
+    }
+
+    /* ─── RESPONSIVE TABLET ─── */
+    @media (max-width: 1024px) and (min-width: 769px) {
+    
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+  </style>
+  </style>
+</head>
+<body>
+
+  <!-- VIDEO MODAL -->
+  <div class="video-modal" id="videoModal">
+    <div class="modal-inner">
+      <button class="modal-close" id="modalClose">✕</button>
+      <video class="modal-video" id="modalVideo" controls playsinline></video>
+      <div class="modal-title" id="modalTitle"></div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">🌐 ويب ستوديو</div>
+    <ul class="nav-links">
+      <li><a href="#portfolio">أعمالنا</a></li>
+      <li><a href="#how">كيف نعمل</a></li>
+      <li><a href="#types">أنواع المواقع</a></li>
+      <li><a href="#testimonials">آراء العملاء</a></li>
+      <li><a href="https://www.instagram.com/web_nest.build/?utm_source=ig_web_button_share_sheet" target="_blank" class="nav-cta">📸 تواصل معنا</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-badge">
+      <div class="instagram-dot"></div>
+      تابعنا على إنستجرام لأحدث الأعمال
+    </div>
+    <h1>موقعك الاحترافي<br /><span>يبدأ من هنا</span></h1>
+    <p>نصمّم مواقع إلكترونية مذهلة وننشرها باسمك في أسرع وقت. شاهد أمثلة حقيقية من أعمالنا، واطلب موقعك بضغطة واحدة.</p>
+    <div class="hero-btns">
+      <a href="#portfolio" class="btn-primary">🔥 شوف أعمالنا</a>
+      <a href="https://www.instagram.com/web_nest.build/?utm_source=ig_web_button_share_sheet" target="_blank" class="btn-secondary">📸 إنستجرام</a>
+    </div>
+  </div>
+
+<!-- EXPERTISE -->
+<div class="expertise">
+  <div class="expertise-item">
+    <div class="expertise-icon">🎨</div>
+    <div class="expertise-title">تصميم UI/UX</div>
+    <div class="expertise-desc">واجهات جذابة وسهلة الاستخدام تعكس هوية علامتك التجارية</div>
+  </div>
+  <div class="expertise-item">
+    <div class="expertise-icon">⚡</div>
+    <div class="expertise-title">تطوير سريع</div>
+    <div class="expertise-desc">مواقع خفيفة وسريعة التحميل باستخدام أحدث التقنيات</div>
+  </div>
+  <div class="expertise-item">
+    <div class="expertise-icon">📱</div>
+    <div class="expertise-title">تصميم متجاوب</div>
+    <div class="expertise-desc">تجربة مثالية على جميع الأجهزة من موبايل إلى ديسكتوب</div>
+  </div>
+</div>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="reveal">
+      <div class="section-tag">▸ معرض الأعمال</div>
+      <h2 class="section-title">مواقع صمّمناها <span></span></h2>
+      <p class="section-sub">كل موقع يُنشر باسم صاحبه ويعكس هوية علامته التجارية بشكل احترافي.</p>
+    </div>
+
+    <div class="portfolio-grid">
+
+      <!-- Card 1 (VIDEO) -->
+      <div class="portfolio-card reveal" data-video="صور/فيديو1.mp4" data-title="متجر عبداللطيف للعطور">
+        <div class="card-preview mock-1">
+          <video class="portfolio-video" muted loop playsinline>
+            <source src="صور/فيديو1.mp4" type="video/mp4">
+          </video>
+          <div class="floating-badge">
+            <div class="rec-dot"></div> فيديو توضيحي
+          </div>
+          <div class="card-overlay"><span>▶ شاهد الفيديو</span></div>
+        </div>
+        <div class="card-body">
+          <div class="card-tag">متجر إلكتروني</div>
+          <div class="card-desc">موقع متجر احترافي مع نظام سلة تسوق وبوابة دفع إلكتروني.</div>
+          <div class="card-footer">
+          </div>
+             <a href="https://incandescent-sunburst-6663ec.netlify.app" target="_blank"
+     style="background:var(--gradient); color:white; padding:0.5rem 1.3rem; border-radius:50px; font-size:0.85rem; font-weight:700; text-decoration:none; transition:opacity 0.3s;"
+     onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+        🔗 شوف الموقع
+      </a>
+        </div>
+      </div>
+
+      <!-- Card 2 (VIDEO) -->
+      <div class="portfolio-card reveal" data-video="صور/فيديو2.mp4" data-title="الموقع الثاني">
+        <div class="card-preview" style="background: linear-gradient(135deg, #1a0a2e, #3d1f6e);">
+          <video class="portfolio-video" muted loop playsinline>
+            <source src="صور/فيديو2.mp4" type="video/mp4">
+          </video>
+          <div class="floating-badge">
+            <div class="rec-dot"></div> فيديو توضيحي
+          </div>
+          <div class="card-overlay"><span>▶ شاهد الفيديو</span></div>
+        </div>
+        <div class="card-body">
+          <div class="card-tag">موقع شركة</div>
+          <div class="card-title">الموقع الثاني</div>
+          <div class="card-desc">موقع احترافي مصمم بأعلى المعايير ومنشور باسم صاحبه.</div>
+          <div class="card-footer">
+          </div>
+               <a href="https://spiffy-taffy-e28b5a.netlify.app" target="_blank"
+     style="background:var(--gradient); color:white; padding:0.5rem 1.3rem; border-radius:50px; font-size:0.85rem; font-weight:700; text-decoration:none; transition:opacity 0.3s;"
+     onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+        🔗 شوف الموقع
+      </a>
+        </div>
+      </div>
+
+        <!-- Card 3 (VIDEO) -->
+      <div class="portfolio-card reveal" data-video="صور/فيديو3.mp4" data-title="متجر عبداللطيف للعطور">
+        <div class="card-preview mock-1">
+          <video class="portfolio-video" muted loop playsinline>
+            <source src="صور/فيديو3.mp4" type="video/mp4">
+          </video>
+          <div class="floating-badge">
+            <div class="rec-dot"></div> فيديو توضيحي
+          </div>
+          <div class="card-overlay"><span>▶ شاهد الفيديو</span></div>
+        </div>
+        <div class="card-body">
+          <div class="card-tag">متجر إلكتروني</div>
+          <div class="card-desc">موقع متجر احترافي مع نظام سلة تسوق وبوابة دفع إلكتروني.</div>
+          <div class="card-footer">
+          </div>
+        </div>
+               <a href="https://sweet-sundae-cbd01e.netlify.app"target="_blank"
+     style="background:var(--gradient); color:white; padding:0.5rem 1.3rem; border-radius:50px; font-size:0.85rem; font-weight:700; text-decoration:none; transition:opacity 0.3s;"
+     onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+        🔗 شوف الموقع
+      </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- أعمال أخرى (بدون فيديو) -->
+<section id="other-works">
+  <div class="reveal">
+    <div class="section-tag">▸ أعمال أخرى</div>
+    <h2 class="section-title">مواقع أخرى <span>صمّمناها</span></h2>
+    <p class="section-sub">مجموعة من مواقعنا  — اضغط لتشوف الموقع مباشرة.</p>
+  </div>
+
+  <div class="portfolio-grid">
+
+    <!-- موقع 1 -->
+    <div class="portfolio-card reveal">
+      <div class="card-preview" style="background: linear-gradient(135deg, #0f172a, #1e3a5f); display:flex; align-items:center; justify-content:center;">
+        <div style="text-align:center;">
+          <div style="font-size:3rem;">اختبر معلوماتك</div>
+          <div style="font-family:'Tajawal',sans-serif; font-weight:900; font-size:1.1rem; margin-top:0.5rem; color:white;">اسم الموقع 1</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">موقع ثقافي</div>
+        <div class="card-title">اختبر معلوماتك</div>
+        <div class="card-desc">لعبة اختبار معلوماتك</div>
+        <div class="card-footer">
+          <a href="https://adorable-sprite-a1f6ae.netlify.app" target="_blank"
+             style="background:var(--gradient); color:white; padding:0.5rem 1.3rem; border-radius:50px; font-size:0.85rem; font-weight:700; text-decoration:none; transition:opacity 0.3s;"
+             onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+            🔗 شوف الموقع
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- موقع 2 -->
+    <div class="portfolio-card reveal">
+      <div class="card-preview" style="background: linear-gradient(135deg, #1a0a2e, #3d1f6e); display:flex; align-items:center; justify-content:center;">
+        <div style="text-align:center;">
+          <div style="font-size:3rem;">🏃🏻</div>
+          <div style="font-family:'Tajawal',sans-serif; font-weight:900; font-size:1.1rem; margin-top:0.5rem; color:white;">اسم الموقع 2</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">موقع رياضي</div>
+        <div class="card-title">رياضي</div>
+        <div class="card-footer">
+          <a href="https://preeminent-conkies-a3fd58.netlify.app" target="_blank"
+             style="background:var(--gradient); color:white; padding:0.5rem 1.3rem; border-radius:50px; font-size:0.85rem; font-weight:700; text-decoration:none; transition:opacity 0.3s;"
+             onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+            🔗 شوف الموقع
+          </a>
+        </div>
+      </div>
+    </div>
+
+  
+  </div>
+</section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="reveal">
+      <div class="section-tag">▸ كيف نعمل</div>
+      <h2 class="section-title">٤ خطوات بس <span>وموقعك جاهز</span></h2>
+      <p class="section-sub">عملية بسيطة وسريعة. راح تتفاجأ كيف سهلة.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="step-num">01</div><div class="step-icon">📸</div><h3>تابعنا على إنستجرام</h3><p>شوف فيديوهات مواقعنا على صفحتنا واختار التصميم اللي يعجبك.</p></div>
+      <div class="step reveal"><div class="step-num">02</div><div class="step-icon">💬</div><h3>تواصل معنا</h3><p>راسلنا على الدايركت أو الواتساب وأخبرنا عن فكرتك ومتطلباتك.</p></div>
+      <div class="step reveal"><div class="step-num">03</div><div class="step-icon">⚡</div><h3>نبدأ التصميم</h3><p>فريقنا يشتغل على موقعك ويرسلك مراجعة خلال ٧٢ ساعة ثم نرسل اليك رابط الموقع وانت تقوم بنشره باسمك على جوجل</p></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section>
+    <div class="reveal">
+      <div class="section-tag">▸ مميزاتنا</div>
+      <h2 class="section-title">ليش تختار <span>web_nest.build</span></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature reveal"><div class="feature-icon">🎬</div><div><h3>فيديوهات توضيحية لكل موقع</h3><p>ننشر على إنستجرام فيديو تفصيلي لكل موقع نصممه حتى تشوف كيف يبدو قبل الطلب.</p></div></div>
+      <div class="feature reveal"><div class="feature-icon">📱</div><div><h3>متوافق مع كل الأجهزة</h3><p>تصاميم Responsive تشتغل بشكل مثالي على الجوال والتابلت والحاسوب.</p></div></div>
+      <div class="feature reveal"><div class="feature-icon">⚡</div><div><h3>تسليم سريع ٣-٥ أيام</h3><p>نحن نفهم قيمة وقتك. معظم المشاريع تُسلَّم خلال أسبوع أو أقل.</p></div></div>
+      <div class="feature reveal"><div class="feature-icon">🛡️</div><div><h3>دعم وصيانة مستمرة</h3><p>بعد التسليم ما تترك لحالك — فريقنا متاح لأي تعديل أو استفسار.</p></div></div>
+    </div>
+  </section>
+
+  <!-- WEBSITE TYPES (بدل الأسعار) -->
+  <section id="types">
+    <div class="reveal">
+      <div class="section-tag">▸ أنواع المواقع</div>
+      <h2 class="section-title">أي نوع موقع <span>تحتاج؟</span></h2>
+      <p class="section-sub">نبني كل أنواع المواقع — اختار اللي يناسب مشروعك وراسلنا فوراً.</p>
+    </div>
+
+    <div class="types-grid">
+
+      <div class="type-card color-purple reveal">
+        <div class="type-icon-wrap">🛒</div>
+        <div class="type-title">المتجر الإلكتروني</div>
+        <div class="type-desc">متجر كامل مع سلة تسوق، بوابة دفع، وإدارة المنتجات. مثالي لبيع الملابس، العطور، الإلكترونيات وأي منتج.</div>
+        <div class="type-tags">
+          <span class="type-tag">سلة تسوق</span>
+          <span class="type-tag">دفع إلكتروني</span>
+          <span class="type-tag">لوحة تحكم</span>
+          <span class="type-tag">إدارة المخزون</span>
+        </div>
+        <a href="https://www.instagram.com/web_nest.build/" target="_blank" class="type-cta">اطلب متجرك ←</a>
+      </div>
+
+      <div class="type-card color-cyan reveal">
+        <div class="type-icon-wrap">🏢</div>
+        <div class="type-title">موقع الشركة</div>
+        <div class="type-desc">واجهة احترافية لشركتك تعرض خدماتك، فريقك، وإنجازاتك. يبني ثقة العملاء ويرفع مصداقية علامتك التجارية.</div>
+        <div class="type-tags">
+          <span class="type-tag">صفحة خدمات</span>
+          <span class="type-tag">نموذج تواصل</span>
+          <span class="type-tag">معرض أعمال</span>
+          <span class="type-tag">SEO</span>
+        </div>
+        <a href="https://www.instagram.com/web_nest.build/" target="_blank" class="type-cta">اطلب موقع شركتك ←</a>
+      </div>
+
+
+      <div class="type-card color-orange reveal">
+        <div class="type-icon-wrap">🍽️</div>
+        <div class="type-title">موقع المطعم والكافيه</div>
+        <div class="type-desc">موقع بمنيو تفاعلي، نظام حجز طاولات، وعرض العروض اليومية. يجذب الزبائن ويسهل عليهم الوصول إليك.</div>
+        <div class="type-tags">
+          <span class="type-tag">منيو رقمي</span>
+          <span class="type-tag">حجز طاولات</span>
+          <span class="type-tag">خريطة الموقع</span>
+          <span class="type-tag">أوقات العمل</span>
+        </div>
+        <a href="https://www.instagram.com/web_nest.build/" target="_blank" class="type-cta">اطلب موقع مطعمك ←</a>
+      </div>
+
+      <div class="type-card color-green reveal">
+        <div class="type-icon-wrap">👤</div>
+        <div class="type-title">الموقع الشخصي / البورتفوليو</div>
+        <div class="type-desc">عرض مهاراتك وأعمالك بطريقة احترافية. مثالي للمصممين، المطورين، المصورين، والمستقلين.</div>
+        <div class="type-tags">
+          <span class="type-tag">معرض أعمال</span>
+          <span class="type-tag">سيرة ذاتية</span>
+          <span class="type-tag">تواصل مباشر</span>
+          <span class="type-tag">رابط قابل للمشاركة</span>
+        </div>
+        <a href="https://www.instagram.com/web_nest.build/" target="_blank" class="type-cta">اطلب موقعك الشخصي ←</a>
+      </div>
+
+      <div class="type-card color-pink reveal">
+        <div class="type-icon-wrap">📅</div>
+        <div class="type-title">موقع الحجوزات والخدمات</div>
+        <div class="type-desc">لصالونات، كلينيكات، معلمين، ومدربين. نظام حجز ذكي يتيح للعملاء حجز مواعيدهم مباشرة من الموقع.</div>
+        <div class="type-tags">
+          <span class="type-tag">حجز المواعيد</span>
+          <span class="type-tag">تذكيرات تلقائية</span>
+          <span class="type-tag">إدارة الجدول</span>
+          <span class="type-tag">دفع مسبق</span>
+        </div>
+        <a href="https://www.instagram.com/web_nest.build/" target="_blank" class="type-cta">اطلب موقع خدماتك ←</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INSTAGRAM SECTION -->
+  <div class="ig-section">
+    <div class="ig-inner">
+      <div class="ig-text reveal">
+        <div class="section-tag">▸ تابعنا الآن</div>
+        <h2 class="section-title">شوف أحدث أعمالنا<br /><span>على إنستجرام</span></h2>
+        <p class="section-sub" style="margin-bottom:1.5rem;">ننشر يومياً فيديوهات لمواقع جديدة نصمّمها. شوف، أعجبك؟ راسلنا مباشرة واطلب موقعك.</p>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:0.8rem; color:var(--muted); font-size:0.93rem;">
+          <li>🎥 فيديوهات تفصيلية لكل موقع</li>
+          <li>📊 قبل وبعد التصميم</li>
+          <li>💡 نصائح تقنية مجانية يومياً</li>
+          <li>🎁 عروض حصرية للمتابعين</li>
+        </ul>
+        <a href="https://www.instagram.com/web_nest.build/?utm_source=ig_web_button_share_sheet" target="_blank" class="ig-link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          تابع صفحتنا على إنستجرام
+        </a>
+      </div>
+      <div class="ig-phone reveal">
+        <div class="phone-frame">
+          <div class="phone-notch"><div class="notch-pill"></div></div>
+          <div class="phone-content">
+            <div class="ig-header">
+              <div class="ig-avatar">W</div>
+              <div><div class="ig-username">web_studio_pro</div><div class="ig-verified">✓ حساب موثّق</div></div>
+              <div style="margin-right:auto; font-size:0.65rem; color:var(--accent2);">+ تابع</div>
+            </div>
+            <div class="ig-post">
+              <div class="floating-badge" style="position:relative; top:auto; left:auto; margin-bottom:4px;"><div class="rec-dot"></div> REEL</div>
+              <div class="ig-post-title">موقع متجر إلكتروني<br/>احترافي 🔥</div>
+              <div class="play-btn">▶</div>
+            </div>
+            <div class="ig-actions">❤️ 💬 📤 🔖</div>
+            <div class="ig-caption"><strong>web_studio_pro</strong> شوف كيف بنينا هذا المتجر من الصفر في ٣ أيام بس! راسلنا إذا تبي موقع احترافي باسمك 🚀</div>
+            <div class="ig-reel"><span style="font-size:1.2rem;">🎬</span><span>المزيد من الأعمال في القصص</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <div class="cta-bg"></div>
+    <div class="hero-orb orb1" style="opacity:0.1; top:50%; right:-200px;"></div>
+    <h2 class="reveal">جاهز تطلع موقعك<br /><span style="background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">للعالم؟</span></h2>
+    <p class="reveal">راسلنا اليوم وخلال أسبوع عندك موقعك جاهز ومنشور او نرسله اليك وانت تنشره</p>
+    <div class="final-btns reveal">
+      <a href="https://www.instagram.com/web_nest.build/?utm_source=ig_web_button_share_sheet" target="_blank" class="btn-primary">📸 راسلنا على إنستجرام</a>
+      <a href="#portfolio" class="btn-secondary">شوف أعمالنا أولاً</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">🌐 web_nest.build</div>
+    <ul class="footer-links">
+      <li><a href="#portfolio">أعمالنا</a></li>
+      <li><a href="#types">أنواع المواقع</a></li>
+      <li><a href="#how">كيف نعمل</a></li>
+    </ul>
+    <a href="https://www.instagram.com/web_nest.build/?utm_source=ig_web_button_share_sheet" target="_blank" class="footer-ig">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      @web_nest.build
+    </a>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Smooth nav
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Video hover preview
+    document.querySelectorAll('.portfolio-card').forEach(card => {
+      const vid = card.querySelector('.portfolio-video');
+      if (vid) {
+        card.addEventListener('mouseenter', () => vid.play());
+        card.addEventListener('mouseleave', () => { vid.pause(); vid.currentTime = 0; });
+      }
+    });
+
+    // Video modal
+    const modal = document.getElementById('videoModal');
+    const modalVideo = document.getElementById('modalVideo');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalClose = document.getElementById('modalClose');
+
+    document.querySelectorAll('.portfolio-card[data-video]').forEach(card => {
+      card.addEventListener('click', () => {
+        const src = card.getAttribute('data-video');
+        const title = card.getAttribute('data-title');
+        modalVideo.src = src;
+        modalTitle.textContent = title;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        modalVideo.load();
+        modalVideo.play().catch(() => {});
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modalVideo.pause();
+      modalVideo.src = '';
+      document.body.style.overflow = '';
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>
